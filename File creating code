@@ -1,0 +1,30 @@
+let positions = []
+function setup() {
+  createCanvas(600, 600);
+  background(220)
+  
+}
+function draw() {
+  noStroke();
+  fill("black");
+  ellipse(mouseX, mouseY, 20, 20);
+}
+
+function mouseMoved() {
+  positions.push( {x:mouseX,y:mouseY} )
+  redraw()
+}
+
+function keyPressed() {
+  if ( key === 's' ) {
+    saving()
+  }
+}
+
+function saving() {
+
+   var myWriter = createWriter('positionX,positionY.txt'); 
+  // console.log( `${p.x},${p.y}`)
+  myWriter.print('positionX,positionY');
+  myWriter.close(); 
+}

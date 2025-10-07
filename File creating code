@@ -23,8 +23,10 @@ function keyPressed() {
 
 function saving() {
 
-   var myWriter = createWriter('positionX,positionY.txt'); 
+   var myWriter = createWriter('positions.csv'); 
   // console.log( `${p.x},${p.y}`)
-  myWriter.print('positionX,positionY');
+  for( let p of positions ) {
+    myWriter.print(`${p.x},${p.y}`);
+  }
   myWriter.close(); 
 }

@@ -1,32 +1,50 @@
-let positions = []
-function setup() {
-  createCanvas(600, 600);
+let myObject = {}
+let ourObject
+
+
+async function setup() {
+   createCanvas(600, 600);
+  fill('black')
   background(220)
+  myObject.points = []
   
-}
-function draw() {
-  noStroke();
-  fill("black");
-  ellipse(mouseX, mouseY, 20, 20);
+  ourObject = await loadJSON('drawingData.json') 
+  console.log(ourObject)
 }
 
-function mouseMoved() {
-  positions.push( {x:mouseX,y:mouseY} )
-  redraw()
+function draw() {
+   
+  circle(mouseX,mouseY,20)
+  myObject.points.push({
+    x: mouseX,
+    y: mouseY
+  });
+
 }
+
+
 
 function keyPressed() {
   if ( key === 's' ) {
     saving()
+    
   }
+  
+  
+  redrawing()
 }
 
+function redrawing() {
+  background(220)
+if ( key === 'l') {
+     for( let p of ourObject.points ) {
+       fill("black")
+      circle(p.x, p.y, 20)
+     } 
+     }
+  
+}
 function saving() {
 
-   var myWriter = createWriter('positions.csv'); 
-  // console.log( `${p.x},${p.y}`)
-  for( let p of positions ) {
-    myWriter.print(`${p.x},${p.y}`);
-  }
-  myWriter.close(); 
+   saveJSON(myObject, 'drawingData.json')
 }
